@@ -1,0 +1,54 @@
+---
+/**
+    * Pointer tilt for <BusinessCard />. Only rendered when tilt is enabled, so with
+    * tilt off this script is not included in the build at all.
+    */
+---
+
+<script>
+    function initTilt(card: HTMLElement): void {
+        const stage = card.querySelector<HTMLElement>(".pn-card__stage");
+        const tiltLayer = card.querySelector<HTMLElement>(".pn-card__tilt");
+        if (!stage || !tiltLayer) return;
+
+        const MAX_TILT = 15; // degrees
+        let targetX = 0;
+        let targetY = 0;
+        let currentX = 0;
+        let currentY = 0;
+        let frame: number | undefined;
+        const clamp = (value: number): number => Math.max(-1, Math.min(1, value));
+
+        const step = (): void => {
+            currentX += (targetX - currentX) * 0.2;
+            currentY += (targetY - currentY) * 0.2;
+            tiltLayer.style.transform = `rotateX(${currentX.toFixed(3)}deg) rotateY(${currentY.toFixed(3)}deg)`;
+            if (Math.abs(targetX - currentX) > 0.01 || Math.abs(targetY - currentY) > 0.01) {
+                frame = window.requestAnimationFrame(step);
+            } else {
+                frame = undefined;
+            }
+        };
+        const animate = (): void => {
+            if (frame === undefined) frame = window.requestAnimationFrame(step);
+        };
+
+        window.addEventListener("pointermove", (event: PointerEvent) => {
+            const rect = stage.getBoundingClientRect();
+            targetY = clamp((event.clientX - (rect.left + rect.width / 2)) / (window.innerWidth / 2)) * MAX_TILT;
+            targetX = -clamp((event.clientY - (rect.top + rect.height / 2)) / (window.innerHeight / 2)) * MAX_TILT;
+            animate();
+        });
+        document.documentElement.addEventListener("pointerleave", () => {
+            targetX = 0;
+            targetY = 0;
+            animate();
+        });
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!reduceMotion && canHover) {
+        document.querySelectorAll<HTMLElement>("[data-pn-card][data-pn-tilt]").forEach(initTilt);
+    }
+</script>

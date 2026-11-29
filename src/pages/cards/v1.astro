@@ -1,0 +1,27 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import CardV1 from '../../components/cards/CardV1.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import {getCollection} from "astro:content";
+
+
+const posts = (await getCollection('blog')).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+).slice(0,3);
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+</head>
+<body>
+<Header />
+<main>
+    <CardV1 width="50vw" tilt={false}/>
+</main>
+<Footer />
+</body>
+</html>

@@ -1,0 +1,226 @@
+---
+/**
+    * Flip business card for Promitheas Nikou.
+    * Works without JavaScript: the "flip card" label toggles a CSS-only flip and all
+    * text is plain and selectable. With JS it also flips on click anywhere on the
+    * card, copies email/phone on click, and (if enabled) tilts toward the pointer.
+    */
+import BusinessCardTilt from "./BusinessCardTilt.astro";
+
+/**
+ * Build-time switch for the pointer tilt. Set to false and the tilt script is
+ * left out of the build entirely (no runtime check).
+ */
+const ENABLE_TILT = true;
+
+interface Props {
+    /** Maximum width of the card, any CSS length. */
+    width?: string;
+    /** Tilt toward the pointer. Defaults to ENABLE_TILT; resolved at build time. */
+    tilt?: boolean;
+}
+
+const { width = "440px", tilt = ENABLE_TILT } = Astro.props;
+const toggleId = `pn-card-${Math.random().toString(36).slice(2, 10)}`;
+---
+
+<link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+/>
+
+<div class="pn-card" data-pn-card data-pn-tilt={tilt ? "" : undefined} style={`--pn-card-width: ${width}`}>
+    <input type="checkbox" class="pn-card__toggle" id={toggleId} aria-label="Show the back of the card" />
+    <div class="pn-card__stage">
+        <div class="pn-card__tilt">
+            <div class="pn-card__inner">
+                <section class="pn-card__face pn-card__face--front" aria-label="Business card, front">
+                    <div style="width: 100%; height: 100%; box-sizing: border-box; padding: 5.59cqw 5.59cqw 4.348cqw; background: #FAFAF7; display: flex; flex-direction: column; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; color: #1A1A1A">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 4.969cqw">
+                            <div style="height: 30.43cqw; display: flex; flex-direction: column; justify-content: space-between; font-size: 3.106cqw; line-height: 1.3; color: #5E5E58">
+                                <div style="color: #5E5E58; font-weight: 400"><span style="color: #1F7A5A">$</span> wget <a href="https://promitheas-nikou.me" style="font-weight: 500; color: #1A1A1A; text-decoration: underline; text-decoration-color: #1F7A5A; text-decoration-thickness: 0.4658cqw; text-underline-offset: 0.6211cqw">promitheas-nikou.me</a></div>
+                                <div style="display: flex; flex-direction: column; gap: 0.3106cqw; color: #333333">
+                                    <div>BSc Electrical Engineering</div>
+                                    <div>&amp; Information Technology</div>
+                                    <div style="color: #5E5E58">D-ITET &middot; ETH Z&uuml;rich</div>
+                                </div>
+                            </div>
+                            <svg role="img" aria-label="QR code linking to promitheas-nikou.me/cardv1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges" style="width: 30.43cqw; height: 30.43cqw; flex-shrink: 0; display: block"><path stroke="#1A1A1A" d="M0 0.5h7m1 0h1m2 0h1m1 0h3m2 0h1m3 0h7m-29 1h1m5 0h1m5 0h1m2 0h1m1 0h2m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m4 0h1m3 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h1m3 0h3m4 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h3m1 0h3m3 0h1m1 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h1m1 0h1m1 0h1m4 0h1m-19 1h1m1 0h1m3 0h2m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m-26 1h2m2 0h2m2 0h1m5 0h1m1 0h2m1 0h2m3 0h2m-26 1h6m1 0h6m3 0h3m2 0h3m1 0h1m-29 1h2m7 0h3m2 0h1m4 0h3m1 0h3m-24 1h3m1 0h1m6 0h3m4 0h1m1 0h2m4 0h1m-29 1h2m3 0h1m1 0h1m1 0h7m1 0h1m1 0h5m3 0h2m-29 1h1m1 0h1m1 0h5m2 0h2m2 0h3m1 0h1m2 0h1m5 0h1m-27 1h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m-24 1h2m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m4 0h1m1 0h2m4 0h1m-27 1h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h2m2 0h3m-29 1h3m1 0h4m3 0h1m1 0h5m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-25 1h1m2 0h2m1 0h3m1 0h1m1 0h1m1 0h2m-20 1h2m1 0h2m1 0h3m1 0h7m1 0h8m1 0h1m-20 1h1m2 0h7m1 0h2m3 0h3m1 0h1m-29 1h7m1 0h2m1 0h1m3 0h2m3 0h1m1 0h1m1 0h1m3 0h1m-29 1h1m5 0h1m4 0h1m1 0h1m1 0h1m2 0h3m3 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m2 0h5m1 0h1m3 0h7m1 0h2m-29 1h1m1 0h3m1 0h1m5 0h1m2 0h2m2 0h1m1 0h1m1 0h4m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m2 0h3m2 0h4m2 0h1m2 0h2m-29 1h1m5 0h1m2 0h1m1 0h3m4 0h1m1 0h2m3 0h1m-26 1h7m1 0h2m1 0h1m1 0h4m3 0h1m1 0h3m3 0h1"></path></svg>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 1.553cqw">
+                            <div style="display: flex; align-items: baseline; gap: 1.863cqw">
+                                <div style="margin-left: -0.3106cqw; font-weight: 600; font-size: 7.143cqw; letter-spacing: -0.02em; line-height: 1.1">Promitheas Nikou</div>
+                                <div style="width: 3.416cqw; height: 5.28cqw; background: #1F7A5A"></div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 0.3106cqw; font-size: 3.416cqw; line-height: 1.25; color: #333333">
+                                <div><span style="color: #1F7A5A">&gt;</span> <span class="pn-copy" data-copy="promitheas@telehorizon.com">promitheas@telehorizon.com</span></div>
+                                <div><span style="color: #1F7A5A">&gt;</span> <span class="pn-copy" data-copy="+41779621639">+41 77 962 16 39</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="pn-card__face pn-card__face--back" aria-label="Business card, back">
+                    <div style="width: 100%; height: 100%; box-sizing: border-box; position: relative; padding: 8.075cqw 7.453cqw 0; background: #141414; display: flex; flex-direction: column; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 3.106cqw; line-height: 4.037cqw; white-space: pre; color: #E0E0DA">
+                        <div style="position: absolute; left: 0; top: 0; right: 0; height: 8.075cqw; box-sizing: border-box; padding: 0.6211cqw 4.969cqw 0; background: #1F1F1C; border-bottom: 0.3106cqw solid #2C2C28; display: flex; align-items: center; gap: 1.553cqw">
+                            <div aria-hidden="true" style="width: 2.174cqw; height: 2.174cqw; border-radius: 50%; background: #FF5F57"></div>
+                            <div aria-hidden="true" style="width: 2.174cqw; height: 2.174cqw; border-radius: 50%; background: #FEBC2E"></div>
+                            <div aria-hidden="true" style="width: 2.174cqw; height: 2.174cqw; border-radius: 50%; background: #28C840"></div>
+                            <div style="flex: 1; text-align: center; margin-right: 9.006cqw; font-size: 2.795cqw; line-height: 3.727cqw; color: #9A9A93">promitheas@eth: ~</div>
+                        </div>
+                        <div style="color: #EDEDE8"><span style="color: #5FD3A3">$</span> whois promitheas</div>
+                        <div style="font-weight: 600; color: #5FD3A3">{'  % 1 record found for "promitheas"'}</div>
+                        <div><span style="color: #8F8F88">{"  name      "}</span>Promitheas Nikou</div>
+                        <div><span style="color: #8F8F88">{"  edu       "}</span>BSc Electrical Eng. &amp; IT</div>
+                        <div><span style="color: #8F8F88">{"  org       "}</span>D-ITET, ETH Z&uuml;rich</div>
+                        <div><span style="color: #8F8F88">{"  status    "}</span><span style="color: #5FD3A3">open to new projects</span></div>
+                        <div style="color: #5C5C56">{"  ============= "}<span style="color: #8F8F88">contact</span> ==============</div>
+                        <div><span style="color: #8F8F88">{"  phone     "}</span><span class="pn-copy" data-copy="+41779621639">+41 77 962 16 39</span></div>
+                        <div><span style="color: #8F8F88">{"  email     "}</span><span class="pn-copy" data-copy="promitheas@telehorizon.com">promitheas@telehorizon.com</span></div>
+                        <div><span style="color: #8F8F88">{"  linkedin  in/"}</span><a href="https://www.linkedin.com/in/promitheas-nikou">promitheas-nikou</a></div>
+                        <div><span style="color: #8F8F88">{"  web       "}</span><a href="https://promitheas-nikou.me">promitheas-nikou.me</a></div>
+                        <div style="color: #EDEDE8"><span style="color: #5FD3A3">$</span> ./get_in_touch<span style="display: inline-block; width: 1.863cqw; height: 3.727cqw; margin-left: 0.6211cqw; vertical-align: -0.6211cqw; background: #5FD3A3"></span></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <span class="pn-card__live" role="status"></span>
+    <label class="pn-card__flip" for={toggleId}>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a5 5 0 1 1-1.5-3.6"></path><path d="M12 1.5V4H9.5"></path></svg>
+        <span>flip card</span>
+    </label>
+</div>
+
+{tilt && <BusinessCardTilt />}
+
+<style>
+    .pn-card { width: var(--pn-card-width, 440px); max-width: 100%; margin: 0 auto; font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .pn-card__toggle { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+    .pn-card__stage { position: relative; width: 100%; aspect-ratio: 322 / 208; perspective: 1400px; container-type: inline-size; }
+    .pn-card__tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .pn-card__inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .pn-card__toggle:checked ~ .pn-card__stage .pn-card__inner { transform: rotateY(180deg); }
+    .pn-card__face { position: absolute; inset: 0; overflow: hidden; border-radius: 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(0, 0, 0, 0.18); transition: visibility 0s linear 0s; }
+    /* A face is shown the moment a flip starts and hidden only once it has turned
+       past edge-on (0.125s into this curve, +6deg tilt margin), so neither face
+       is ever missing mid-flip. */
+    .pn-card__face--back { transform: rotateY(180deg); visibility: hidden; transition-delay: 0.15s; }
+    .pn-card__toggle:checked ~ .pn-card__stage .pn-card__face--front { visibility: hidden; transition-delay: 0.15s; }
+    .pn-card__toggle:checked ~ .pn-card__stage .pn-card__face--back { visibility: visible; transition-delay: 0s; }
+    .pn-card__face * { box-sizing: border-box; }
+    .pn-card a { color: inherit; text-decoration: none; }
+    .pn-card__face--front a:hover, .pn-card__face--front .pn-copy[role="button"]:hover { color: #1F7A5A; }
+    .pn-card__face--back a:hover, .pn-card__face--back .pn-copy[role="button"]:hover { color: #5FD3A3; }
+    .pn-card a:focus-visible, .pn-copy:focus-visible { outline: 1px solid currentColor; outline-offset: 1px; }
+    .pn-card__face--front a[href^="https://promitheas"] { text-decoration: underline; text-decoration-color: #1F7A5A; }
+    .pn-copy[role="button"] { cursor: copy; border-radius: 2px; }
+    .pn-copy.is-copied { color: #1F7A5A; }
+    .pn-card__face--back .pn-copy.is-copied { color: #5FD3A3; }
+    .pn-card__flip { display: flex; align-items: center; justify-content: center; gap: 6px; width: fit-content; margin: 12px auto 0; padding: 8px 12px; min-height: 36px; color: #5E5E58; font: 500 12px/1 "IBM Plex Mono", ui-monospace, monospace; cursor: pointer; border-radius: 6px; -webkit-user-select: none; user-select: none; }
+    .pn-card__flip:hover { color: #1A1A1A; }
+    .pn-card__toggle:focus-visible ~ .pn-card__flip { outline: 2px solid #1F7A5A; outline-offset: 2px; }
+    .pn-card__flip svg { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .pn-card__toggle:checked ~ .pn-card__flip svg { transform: rotate(180deg); }
+    .pn-card__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .pn-card.has-js .pn-card__stage { cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) {
+        .pn-card__inner { transition: none; transform: none !important; }
+        .pn-card__face { transition: opacity 0.25s ease; backface-visibility: visible; }
+        .pn-card__face--back { transform: none; opacity: 0; }
+        .pn-card__toggle:checked ~ .pn-card__stage .pn-card__face--back { opacity: 1; }
+        .pn-card__toggle:checked ~ .pn-card__stage .pn-card__face--front { opacity: 0; }
+        .pn-card__flip svg { transition: none; }
+    }
+</style>
+
+<script>
+    // Progressive enhancement only: the card is fully usable without JS
+    // (CSS checkbox flip via the "flip card" label, selectable plain text).
+    // With JS: click anywhere on the card to flip and click-to-copy.
+    // The pointer tilt lives in BusinessCardTilt.astro (build-time switch).
+
+    function initCard(card: HTMLElement): void {
+        const stage = card.querySelector<HTMLElement>(".pn-card__stage");
+        const toggle = card.querySelector<HTMLInputElement>(".pn-card__toggle");
+        const live = card.querySelector<HTMLElement>(".pn-card__live");
+        if (!stage || !toggle || !live) return;
+        card.classList.add("has-js");
+
+        const hasSelectionIn = (el: Node): boolean => {
+            const selection = window.getSelection();
+            return (
+                selection !== null &&
+                !selection.isCollapsed &&
+                selection.anchorNode !== null &&
+                el.contains(selection.anchorNode)
+            );
+        };
+
+        // Click anywhere on the card to flip, but never while selecting text,
+        // double/triple-clicking, or clicking a link or copy target.
+        let downX = 0;
+        let downY = 0;
+        let pending: number | undefined;
+
+        stage.addEventListener("pointerdown", (event: PointerEvent) => {
+            downX = event.clientX;
+            downY = event.clientY;
+        });
+
+        stage.addEventListener("click", (event: MouseEvent) => {
+            const target = event.target;
+            if (target instanceof Element && target.closest("a, .pn-copy")) return;
+            if (pending !== undefined) {
+                window.clearTimeout(pending);
+                pending = undefined;
+            }
+            if (event.detail > 1) return;
+            const moved = Math.abs(event.clientX - downX) + Math.abs(event.clientY - downY) > 4;
+            if (moved || hasSelectionIn(card)) return;
+            pending = window.setTimeout(() => {
+                pending = undefined;
+                if (!hasSelectionIn(card)) toggle.checked = !toggle.checked;
+            }, 250);
+        });
+
+        // Click-to-copy for email and phone.
+        card.querySelectorAll<HTMLElement>(".pn-copy").forEach((el) => {
+            const label = el.textContent ?? "";
+            const value = el.dataset.copy ?? label;
+            el.setAttribute("role", "button");
+            el.setAttribute("tabindex", "0");
+            el.setAttribute("title", "Click to copy");
+
+            const copy = (): void => {
+                if (hasSelectionIn(el)) return;
+                navigator.clipboard
+                    .writeText(value)
+                    .then(() => {
+                        el.textContent = "copied \u2713";
+                        el.classList.add("is-copied");
+                        live.textContent = `Copied ${label}`;
+                        window.setTimeout(() => {
+                            el.textContent = label;
+                            el.classList.remove("is-copied");
+                        }, 1400);
+                    })
+                    .catch(() => {
+                        live.textContent = "Copy failed";
+                    });
+            };
+
+            el.addEventListener("click", (event: MouseEvent) => {
+                event.stopPropagation();
+                copy();
+            });
+            el.addEventListener("keydown", (event: KeyboardEvent) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    copy();
+                }
+            });
+        });
+    }
+
+    document.querySelectorAll<HTMLElement>("[data-pn-card]").forEach(initCard);
+</script>
