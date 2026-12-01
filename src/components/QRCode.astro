@@ -1,0 +1,60 @@
+---
+import { encode } from "uqr";
+
+interface Props {
+    data: string;
+    width?: string | number;          // any CSS width: "50vw", "200px", 200 …
+    dark?: string;                    // module colour
+    light?: string;                   // background colour ("transparent" works)
+    margin?: number;                  // quiet zone, in modules
+    errorCorrection?: "L" | "M" | "Q" | "H";
+    class?: string;
+}
+
+const {
+    data,
+    width = "200px",
+    dark = "#000000",
+    light = "#ffffff",
+    margin = 2,
+    errorCorrection = "M",
+    class: className,
+} = Astro.props;
+
+// boolean[][] matrix, quiet zone already included
+const { size, data: matrix } = encode(data, { ecc: errorCorrection, border: margin });
+
+// One path: merge each row's consecutive dark modules into a single rect
+let d = "";
+for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+        if (!matrix[y][x]) continue;
+        const start = x;
+        while (x + 1 < size && matrix[y][x + 1]) x++;
+        d += `M${start} ${y}h${x - start + 1}v1h-${x - start + 1}z`;
+    }
+}
+
+const cssWidth = typeof width === "number" ? `${width}px` : width;
+---
+
+<svg
+        class:list={["qrcode", className]}
+        style={`width:${cssWidth}`}
+        viewBox={`0 0 ${size} ${size}`}
+        shape-rendering="crispEdges"
+        role="img"
+        aria-label={`QR code: ${data}`}
+        xmlns="http://www.w3.org/2000/svg"
+>
+    <rect width={size} height={size} fill={light} />
+    <path d={d} fill={dark} />
+</svg>
+
+<style>
+    .qrcode {
+        display: block;
+        height: auto;
+        aspect-ratio: 1;
+    }
+</style>
